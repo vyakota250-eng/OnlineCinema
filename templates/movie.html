@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie[1] }} — OnlineCinema</title>
+    <style>
+        body {
+            margin: 0;
+            background: #101018;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 25px 8%;
+            background: #191925;
+            border-bottom: 1px solid #343447;
+        }
+
+        header a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 50px 8%;
+        }
+
+        .details {
+            max-width: 700px;
+            padding: 30px;
+            background: #1b1b29;
+            border: 1px solid #343447;
+        }
+
+        h1 {
+            color: #c4b5fd;
+        }
+
+        .rating {
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/">← Назад к каталогу</a>
+    </header>
+
+    <main>
+        {% if movie %}
+        <div class="details">
+            <h1>{{ movie[1] }}</h1>
+            <p>Год выпуска: {{ movie[2] }}</p>
+            <p>{{ movie[3] }}</p>
+            <p>Продолжительность: {{ movie[4] }} мин.</p>
+            <p class="rating">
+                Рейтинг: {{ movie[5] if movie[5] else 'Нет оценок' }}
+            </p>
+            <h3>Жанры</h3>
+            {% for genre in genres %}
+            <p>{{ genre[0] }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <h2>Фильм не найден</h2>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlineCinema</title>
+    <style>
+        body {
+            margin: 0;
+            background: #101018;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 25px 8%;
+            background: #191925;
+            border-bottom: 1px solid #343447;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #a78bfa;
+        }
+
+        main {
+            padding: 40px 8%;
+        }
+
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .movie {
+            padding: 22px;
+            background: #1b1b29;
+            border: 1px solid #343447;
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .movie:hover {
+            border-color: #a78bfa;
+            transform: translateY(-4px);
+        }
+
+        .movie h2 {
+            color: #c4b5fd;
+        }
+
+        .rating {
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OnlineCinema</h1>
+        <p>Твой каталог фильмов</p>
+    </header>
+
+    <main>
+        <h2>Каталог фильмов</h2>
+
+        <div class="movies">
+            {% for movie in movies %}
+            <a class="movie" href="{{ url_for('movie', movie_id=movie[0]) }}">
+                <h2>{{ movie[1] }}</h2>
+                <p>Год: {{ movie[2] }}</p>
+                <p class="rating">
+                    Рейтинг: {{ movie[3] if movie[3] else 'Нет оценок' }}
+                </p>
+            </a>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
